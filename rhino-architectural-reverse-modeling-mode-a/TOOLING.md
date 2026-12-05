@@ -142,7 +142,7 @@ evaluating shape, and revise projection separately when evidence warrants it.
 A named view is storage, not state. The camera for the **primary** reference has
 one extra requirement at handover: restore it into the Perspective viewport as
 the last action before saving, so the delivered file opens on it. See
-`SKILL.md` §交付. Orbiting after the restore and saving again silently
+[`SKILL.md` Delivery](SKILL.md#delivery). Orbiting after the restore and saving again silently
 undoes it — verify by reopening, not by remembering.
 
 Match the projection shown by the source. Parallel verticals may indicate
@@ -219,7 +219,7 @@ cannot be edited. Guard here, not at handover.
 
 # 6. The delivered camera lives in the file, not the session
 
-The handover requirement in `SKILL.md` §交付 is about the **saved
+The handover requirement in [`SKILL.md` Delivery](SKILL.md#delivery) is about the **saved
 file**. Asking the running session what its camera is answers a different
 question, and the two come apart silently.
 
