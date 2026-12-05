@@ -64,6 +64,10 @@ cp -r rhino-architectural-reverse-modeling/rhino-architectural-reverse-modeling-
 
 也可以把该文件夹复制到宿主的用户级 skills 目录。
 
+### 第一次连接 Rhino MCP
+
+安装 Skill 和接通 Rhino 是两件事。首次使用会检查当前会话能否实际读取目标 Rhino 文档；缺依赖时按 [首次连接指南](rhino-architectural-reverse-modeling-mode-a/SETUP.md) 判断该修哪一项。纯云端会话默认不能访问电脑上的 Rhino，请改用本地会话或使用已有授权的远程连接。
+
 ### 使用方式
 
 提供以下信息中的任意组合：
@@ -96,6 +100,8 @@ This repository contains a Codex / Claude Code skill for producing accurate, det
 The skill defines outcome quality, evidence boundaries, validation, and deliverables without forcing a rigid modeling sequence. It includes focused references for form verification, scale transfer, architectural assembly, materials, tool behavior, and independent review, plus optional Python helpers for image preparation and comparison.
 
 Install the `rhino-architectural-reverse-modeling-mode-a` folder in your host's project-level or user-level skills directory. For the full operating contract, start with [`SKILL.md`](rhino-architectural-reverse-modeling-mode-a/SKILL.md).
+
+For Rhino MCP preflight, local host setup and the cloud limitation, see the [first-run guide](rhino-architectural-reverse-modeling-mode-a/SETUP.md).
 
 ## License
 
