@@ -49,6 +49,8 @@ Before the first Rhino operation in a new session or after changing the connecti
 
 ## Verification
 
+For a consequential numeric requirement, keep the source value distinct from the result. Check document units, measure the intended geometry between the relevant faces or points, and report the measured value or mark it unverified. Do not substitute a copied input value, annotation, bounding box of unrelated geometry, or rendered image for an actual measurement. For a targeted revision, verify both a changed dimension and a relevant dimension or feature that should stay fixed. Check the saved revision and leave the prior file intact when delivering a distinct revision.
+
 **Check the primary and a supplementary view after establishing the main control geometry and before multiplying dependent details or interiors.** Compare proportions, defining silhouette, principal openings and volumes as applicable. Fix consequential errors before expanding dependent components. Independent work can continue. For repeated systems, check representative assemblies first; for local edits, recheck only what changed or depends on the change.
 
 If repeated local fixes leave the same kind of deformation, reconsider whether the underlying controls represent the intended variation. Change the geometric method when warranted rather than stacking patches.
