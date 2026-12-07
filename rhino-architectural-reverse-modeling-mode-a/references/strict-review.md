@@ -1,43 +1,41 @@
-# 专项核验参考
+# Targeted verification
 
-保留历史文件名以兼容引用。本文件提供按问题选用的核验方法；没有严谨档、固定关卡或默认全套审核。成果要求以 `../SKILL.md` 为准。R1–R7 是主题标识，便于旧引用定位，不代表执行顺序。
+Use this index when a specific modeling or review question needs closer investigation. [SKILL.md](../SKILL.md) defines the required outcomes. The filename and R1–R7 identifiers are retained for existing references. Select the relevant topics in any order.
 
-## R1 — 依据与不确定性
+## R1 — Evidence and uncertainty
 
-区分用户给定、资料量取、建筑逻辑推断与暂定尺度。给定尺寸不需要再从照片证明；量取值说明来源及可达到的精度。合理推断可用于次要或不可见部分，不得冒充已知事实。照片没有绝对尺度时，按入口取得尺度依据或确认暂定尺度。重大冲突澄清前，不推进依赖它的建模。
+Distinguish dimensions supplied by the user, measurements taken from sources, architectural inferences and provisional scale. Accept user-supplied dimensions. For a measurement, identify its source and attainable precision. Identify reasonable inferences used for secondary or hidden parts. For a photograph without absolute scale, obtain a scale reference or agree a provisional scale at intake. Resolve major conflicts before advancing dependent work. Record enough to explain important choices and support later edits.
 
-记录以能解释重要选择和支持修改为限，不必为每个坐标建立来源条目。
+## R2 — Editability and persistence
 
-## R2 — 可编辑与保存
+Inspect semantic names, layers or collections, component relationships and driving controls in the delivered native file. Select representative objects or parameters and verify that the intended edits work independently. Make trial edits in a disposable copy. Check for merged components, broken instances, lost controls and external dependencies. Judge geometric validity against intended use, including intentionally open surfaces.
 
-从交付文件确认语义命名、图层／集合、构件关系和关键控制的位置。选择能代表实际修改需求的对象或参数，验证可独立选择与修改；测试可在副本中进行。关注合并体、失效实例、不可恢复控制和外部依赖，不固定测试对象数量。几何有效性按预期用途判断，开放曲面不天然等于错误实体。
+## R3 — Independent evidence and dimensional closure
 
-## R3 — 交叉证据与尺寸闭合
+When an important dimension is in doubt, cross-check it against independent evidence if available. Two calculations based on the same mistaken boundary or scale assumption share the same error. Reconcile dimension chains and record meaningful residuals. A single trustworthy source can support a dimension. Identify it as such. Even independent readings and good closure leave the identity of a boundary and the shape itself to be checked. See [measurement checks](checks.md).
 
-当重要尺寸有疑问且其他信号可用时，利用独立信息交叉核对。两种计算若共用错误边界或同一尺度假设，并不能独立证实结果。尺寸链应协调，记录有意义的残差；单一可信来源可以使用，但不能宣称已经独立复核。双信号和闭合也不能证明边界理解或形态正确。方法见 `checks.md`。
+## R4 — Test competing interpretations
 
-## R4 — 排除不可能的解释
+When proportions, perspective or spatial relationships conflict, test visibility, projection, scale transfer and relevant building-type assumptions. Typical ranges flag anomalies to investigate. Give precedence to the user's stated design and evidence specific to this building. A typological check cannot certify regulatory compliance. Revise the initial geometric interpretation when the evidence calls for it.
 
-出现比例、透视或空间矛盾时，使用适用的可见性、投影、尺度转移及类型逻辑检查。类型范围用于识别值得追查的异常，不是适用于所有建筑的硬尺寸；不得推翻用户明确设计，也不能作为法规合规证明。保留能够解释证据的方案，必要时修正最初的几何解读。
+## R5 — Form and comparable views
 
-## R5 — 形态与可比视图
+Check the whole form and its defining features using [form verification](form-verification.md). Choose neutral display, a side-by-side comparison, overlay, section or measurement to suit the question. Account for framing, aspect ratio and projection. A registration tool's drift tolerance diagnoses framing or image processing. It does not measure shape fidelity.
 
-根据 `form-verification.md` 检查整体和定义性特征；按问题采用中性显示、对照、叠图、截面或测量。取景、纵横比和投影差异应可解释。旧工具的比例漂移阈值仅检测图片处理／取景问题，不是形态合格阈值。
+Inspect the final model render at every agreed delivery viewpoint. Verify that the saved cameras and render settings reproduce each composition. Use supporting photographs, temporary views and cuts to check depth, occlusion and junctions. With a brief and no photographs, check the agreed views against the user's conditions. Verify formal plans, elevations and sections to the extent selected at intake.
 
-交付检查须读取实际主视角及至少一张辅助视角渲染图片，核对它们来自最终模型，并确认各自保存的相机／视图能恢复相应构图与必要渲染设置。辅助视角须补充空间信息。比较用白模图可另外保留，不能取代材质渲染。无参考图的口述任务核对主辅设计视图及用户条件，不要求虚构照片对照。
+## R6 — Assembly and junctions
 
-## R6 — 装配与接合
+Inspect the architectural function, relative depth, thickness, connections, openings and terminations of relevant components. Select junctions that matter to the building. Correct a repeated defect at the shared control and recheck affected instances. See [architectural construction logic](architectural-construction-logic.md).
 
-检查构件的建筑功能、前后关系、厚度、连接、开口和终止位置。选择对本建筑有影响的代表性接点；发现重复系统错误时修正共同控制，再检查受影响实例。可用 `architectural-construction-logic.md` 的系统知识；不要求每个系统先填六行表格。
+## R7 — Architectural completeness and scope
 
-## R7 — 建筑与范围完整性
+A whole-building model includes slabs at each level, applicable circulation, support and ground contact, and roof closure. Respect the user's boundaries for a partial model. Represent interior and underground construction according to the available evidence and agreed scope. Identify inferred or simplified hidden construction. Model the agreed scene and distinguish it from incidental photographic background.
 
-整栋模型应具有逐层楼板、适用交通联系、支承／接地及屋顶闭合。局部建模按用户明确边界处理。内部和地下构造按资料与约定表达，未见结构允许合理概括，不把推断称为精确复原。场景按约定落实；不得把所有照片背景自动变成建模范围。
+## Material and texture sources
 
-## 材质与纹理来源
+Check material identity, optical properties, surface features, assignment boundaries, texture scale and direction. Reference-derived, procedural and library textures can all be appropriate. Briefly identify their provenance and any approximations. Preserve recognizable surface features. Retain native procedural materials where suitable and meet user-specified map formats and resolutions. See [material and render verification](material-review-display.md).
 
-检查材质身份、光学属性、表面特征、分配边界及纹理尺度／方向。纹理可以来自参考提取、程序生成或适合的素材库；简短标明来源及推断，避免将近似素材宣称为实物原纹理。程序材质不必为了形式而栅格化，用户指定贴图格式或分辨率时照做。可辨认的表面特征不能被无纹理纯色替代。具体显示和映射诊断见 `material-review-display.md`。
+## Independent review
 
-## 使用独立审核时
-
-向审核员提供具体问题、必要原始输入、相关模型／截图与用户条件；使用 `../REVIEWER.md`。脚本 `../tools/review_packet.py --purpose ...` 只是可选的整理工具。审核意见指出证据、影响和修正方向，不以记录齐全证明结果正确。
+Provide the reviewer with the specific question, relevant original inputs, model or captures, and user constraints. Follow [REVIEWER.md](../REVIEWER.md). The optional [review packet helper](../tools/review_packet.py) organizes evidence by `--purpose`. Report the actual evidence, the effect of discrepancies and what needs correction.

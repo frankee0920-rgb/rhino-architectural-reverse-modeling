@@ -51,7 +51,4 @@ wrong scale, UV/object mapping, resource path, lighting and display mode. Correc
 the cause and inspect the result. If geometry is wrong, fix its controls; editing
 roughness or camera angle cannot repair an opening or recess.
 
-Before delivery, inspect the saved-file material/resources and the actual output
-primary and supplementary images for missing maps, broken transparency, blank output, unwanted clipping and
-resolution. Save both cameras/views and necessary render settings with the
-model. A rendered image alone does not establish native-file editability.
+Before delivery, inspect materials and resources in the saved file. Check the final render from each agreed viewpoint for missing maps, broken transparency, blank output, unwanted clipping and the intended resolution. Save each camera and its render settings with the model. Verify native-file editability separately.

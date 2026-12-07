@@ -1,85 +1,95 @@
 ---
 name: rhino-architectural-reverse-modeling-mode-a
 description: >
-  Build and revise accurate, detailed, editable architectural models using Rhino
-  MCP by default, from photographs, spoken or written descriptions, dimensions, or mixed
-  references. Preserve architectural form, assembly, materials and useful controls;
-  deliver the native model and rendered primary and supplementary views. Use for architectural modeling
-  and iterative design, not image-only generation.
+  Build and revise accurate, detailed, editable architectural models from photos,
+  descriptions, dimensions or drawings. Use Rhino MCP by default. Deliver the
+  native model and agreed camera views, with dimensioned drawings when selected.
 ---
 
-# Architectural Modeling — 照片与口述建模
+# Architectural reverse modeling
 
-修订：2026-09-10
+Version 2026-12-07.02
 
-## 目标与自主权
+Use the building evidence or the user's design intent to produce a detailed, editable architectural model. Apply the same accuracy standard throughout. Choose construction methods for the building at hand. Combine checks or reuse findings while their evidence and geometry remain valid. Before extending work that depends on a judgment, state its basis and test the current geometry in a way that could reveal an error. Identify the actual feature compared, correct significant mismatches and recheck the affected geometry.
 
-**帮助用户得到准确、精细化、可继续编辑的建筑模型。** 照片任务以参考中可辨认的建筑事实为依据；口述任务以用户描述、尺寸与设计意图为依据。精细化是统一成果要求，不设置草模、方案、严谨等质量档位。
+## Establish the brief
 
-**本 skill 辅助观察、判断和建模；成果要求必须落实并核验，执行方法与顺序由模型自主选择。** 检查可合并，当前仍有效的结论可复用，但不得遗漏适用要求，也不得将未检查视为通过。“按需”指选择方法和参考资料，不是只有察觉疑点才核验。参考文件不整套加载，不为证明遵守 skill 编写台账或重复检查。
+Carry forward confirmed decisions on revisions. At the start, resolve these two delivery choices with the user. Ask only for choices still open, together where possible.
 
-先解决会影响后续工作的形态和空间问题，同时兑现约定的构件、材质与交付要求。以实际模型和图像判断成果，流程完成、尺寸闭合、构件数量不能替代准确性。
+- **Which cameras should be delivered?** Agree on the photo, page or viewing direction for each. One specified camera calls for one delivered view. Use additional source views as evidence throughout modeling.
+- **Which formal plans, elevations or sections are required?** The user may choose none, specific sheets or a full set. For specific sheets, establish the floor, elevation direction or cut location. Selected sheets require native drawing views and layouts, dimensions, solid cut fills and printed PDFs. Working plans, elevations and sections remain necessary for modeling checks under every choice.
 
-## 任务边界与输入判断
+Clarify other missing conditions only when they materially affect the result, such as the extent of interiors, underground work or surroundings. When photos cannot establish absolute scale, obtain a known dimension or agree on provisional scale or relative proportions. Identify dimensions as supplied, measured from a stated source or inferred. Resolve major conflicts about size, topology, form or use before building dependent parts. Continue independent work.
 
-沿用已确认的软件、范围、尺寸、材质要求和其他条件；延续与局部修改不重新设置任务。只有缺失信息会实质改变成果时才询问，把关联问题合并。可以确认建筑内部、地下与场景的范围，但不询问质量档位，也不把所有实现选择交给用户。
+**Use Rhino MCP and deliver a native `.3dm` by default.** Follow an explicit choice of another application. If Rhino MCP is unavailable, check its connection and active document, then report any remaining blocker. Changing applications requires the user's explicit agreement. On a new or changed execution path, use a small amount of representative geometry to check document access, materials, display and output early. For software-specific mechanics, see [Application tools](references/application-tools.md) and [Rhino tooling](TOOLING.md).
 
-**默认使用 Rhino MCP 建模并交付 `.3dm`。** 用户明确指定其他软件时遵从其选择；不因 Blender 工具可用、操作方便或 Rhino 连接故障而自行切换。Rhino MCP 不可用时先检查连接与当前文档，无法恢复则说明阻塞；改变建模软件须取得用户明确同意。
+## Read and reconcile the sources
 
-- **照片／混合输入**：辨别实体边界、遮挡、阴影、反射，抓住整体比例、定义性轮廓、开口及体块关系。其他照片、平立剖图用于约束它们实际揭示的部分，不机械执行每张图同一套测量。确定主参考图；用户未指定时选能清楚表达主体的一张并说明。
-- **口述／尺寸输入**：将描述转成关键尺寸、空间关系和可修改控制。通过实际模型反馈迭代；不强加照片配准或双图证明。明确的新指令更新相应条件，保持其余已确认关系。
-- **尺度与推断**：用户给定尺寸可直接作为依据。照片不能独立确定绝对尺度时，取得已知尺度，或确认用户接受暂定尺度／相对比例；不能将其称为实测。次要或不可见部分可依建筑逻辑合理推断，简短标明影响后续修改的假设。影响整体尺寸、拓扑、主要形态或使用关系的重大冲突，应澄清后再做依赖它的工作；其余工作继续推进。
+Inventory every supplied project file. Read booklets page by page, including text, captions, legends, dimensions and every figure on each page. Locate material with thumbnails, then inspect clear originals at sufficient scale. Consolidate duplicates while retaining page or figure identifiers. For a large set, index the part, source and fact established.
 
-## 成果应当具备什么
+For each part built or changed, find everywhere it appears in photos, drawings and descriptions. Trace the same edge, opening or intersection across directions and floors. Use oblique, rear, close and sectional views to resolve depth and occlusion. Check orientation, floor, date, projection and revision before resolving inconsistent sources. If uncertainty remains, identify the feature, the sources examined and the extent of the inference. Apply what supplementary evidence establishes.
 
-| 维度 | 判断依据 |
-|---|---|
-| 形态与意图 | 整体比例、轮廓变化、主要开口、体块关系和空间组织符合依据。决定辨识度的单个特征也需验证；整体相似不能掩盖局部显著错误。 |
-| 尺寸 | 明确尺寸、层数、标高、间距等条件落实到实际几何；分项与总量协调。区分给定、量取与推断，精确小数不代表准确；相互冲突的证据不能简单平均。 |
-| 建筑装配 | 按建筑师的逻辑建立空间和构件联系。整栋范围内包含逐层楼板、适用交通联系、支承／接地与屋顶闭合；不强加不适用的核心筒或电梯。内部结构按资料和约定表达，不伪称施工级复原。 |
-| 构件精细度 | 在约定范围内落实真实门窗／幕墙分格、框架、主要收口及可辨认细节，具有合理厚度、进退、开口和连接。能影响空间或轮廓的构造用几何表达；微观表面可用合适材质与纹理。 |
-| 可编辑性 | 按建筑系统和有意义的构件组织名称、图层／集合；重复件可实例化。关键尺寸、形态和模块有可找到的控制参数／对象，局部修改不需重建整栋。不要求无意义地拆分所有面，也不交付无法分解的整栋合并体。 |
-| 材质 | 正确分配玻璃、金属、石材等材质及相应光学、表面属性。落实可辨认和已约定的纹理、真实尺度、方向与映射，记录使用的贴图／程序材质来源；来源不明的外观判断须标明为推断。 |
-| 场景 | 兑现约定的道路、铺地、绿化、设施、车辆及周边范围和细度，检查建筑与地形／铺地的关系。远景可以按约定简化，场景丰富度不能补偿主体错误。 |
-| 文件与呈现 | 可回读的原生模型、可恢复的控制与资源、可用的保存视图，以及由最终模型实际渲染的主视角和辅助视角图片。具体见交付。 |
+For a spoken, written or dimensional brief, translate intent into dimensions, spatial relationships and editable controls. Iterate from the actual model and update the conditions affected by new instructions. Photo registration requires a corresponding photograph. See [Measurement and evidence](references/checks.md) or [Typological constraints](references/typological-constraints.md) when scale or inference needs further work.
 
-## 让验证服务于判断
+## Choose the controls before subdividing the form
 
-**主体控制几何形成后、批量展开依赖它的细部与内部构件之前，用主视角和补充视角核对主体形态与主要空间关系。** 根据建筑特点检查比例、定义性轮廓、主要开口及体块关系，不套用固定特征清单。发现影响后续构件的明显错误，先修正再批量展开；不依赖争议几何的工作可继续。重复系统先检查代表性构造，局部修改后只复查受影响的内容。
+For every component, read the same junction with its neighbors in plan, elevation and section, then check it in perspective or against the site photo. Track a common endpoint, edge or opening. Extract a working view or cut where a junction is hidden. Identify which relationships come from the source and which can only be tested for internal consistency.
 
-若同类形态失真在多次局部调整后仍持续出现，重新判断控制方法能否表达资料所显示的变化，必要时更换几何表达，而不是持续堆叠局部补丁。具体方法由建筑特点决定。
+Before panelizing, arraying or populating a building part, explain which spaces, dimensions and junctions govern it, which elements follow them and where a further view or cut is needed. Choose controls independently by part and check their interfaces where systems meet.
 
-新环境或执行通路发生变化时，尽早用少量现有或代表性几何确认文档、接口、材质与出图可用。已验证且未变化的环境直接沿用，不为每次任务另建测试项目；软件细节按需查阅 `TOOLING.md`。
+| When the evidence shows | Establish | Test before detailing |
+|---|---|---|
+| A grid, levels and repeated bays | Supported axes, levels and depths, and one bay connecting slab, opening and facade divisions. | Check rhythm and floor relationships in plan, elevation and section. Locate exceptions at ends and transitions. |
+| A continuous roof or envelope | Overall rise and fall, ground contacts and opening boundaries. Distinguish actual creases from panel seams and shadows. Shape the whole with shared guide curves or sections before choosing patch boundaries. | Use a fixed oblique or aerial view that reveals depth and sections through changes of curvature. Check where transitions begin and end, continuity across smooth patches and the direction change at actual creases. |
+| Folded plates or faceted volumes | Defining vertices, ridges, adjacent planes and the edge shared by each pair. | Check slopes, changes in fold direction and closure of intersections from complementary views, including faces hidden in the principal view. |
 
-**视角匹配**：辨认参考的投影、垂直校正和裁切特征，包括是否为两点透视。用分布于不同位置和深度的建筑特征核对相机与构图，不只对齐外轮廓。评估几何修改时保持相机稳定；投影确有错误时单独修正并重新核对，不通过调相机掩盖模型差异。交付时复查实际出图与参考的视角一致性，以及保存视图能否恢复相应画面。
+Correct controlling geometry first, then update dependent parts. See [Form verification](references/form-verification.md).
 
-**构件与空间关系**：对资料中可辨认、影响轮廓或空间使用的构件，核对位置、数量、截面、标高和连接；检查交通构件的起终点、接地及与相应空间的连通。分别判断是否符合资料、是否构造合理，不能以“合理”替代“有依据”。资料未揭示的部分才作必要推断，不用推断覆盖已知事实。
+## Match cameras and check the evolving model
 
-量化依据应适合资料精度与特征重要性，不设通用像素／百分比合格线。照片任务核对可辨认的建筑事实，区分几何、投影、遮挡与光照；口述任务以用户条件和设计意图为依据。不可见部分不声称得到照片验证。
+For each selected reference photograph, match and save a named view as soon as the primary geometry can locate its camera. Check projection, pitch, vertical correction, aspect ratio and crop against stable features distributed across the frame and at different depths. Keep those views fixed for subsequent comparisons.
 
-**独立审核**：使用 subagent 辅助发现判断盲点，优先在主体形态形成、关键装配完成和交付前等有实际成果可检查的时机介入。按疑点和返工风险选择范围，可合并复查，不为凑齐阶段重复审核，也不把影响细化的形态问题留到最后。
+For photo-based work, compare the actual model with the original photographs **when the primary form is established, before repeating representative assemblies, after changes affecting either, and before delivery**. Check the primary form from the principal and supplementary directions before detailing. At each applicable checkpoint, capture the current model at the corresponding fixed cameras and put the images side by side or overlay them at the same framing. Show the user the comparisons underlying the judgment. Point to specific matches and discrepancies in proportions, defining silhouettes, openings, relative positions and occlusions. Use close-ups or cuts for junctions too small to judge in the full frame. Distinguish geometry, projection, occlusion and illumination. Choose measures appropriate to the evidence and feature. A universal percentage or pixel tolerance cannot establish acceptance.
 
-主模型负责适用成果要求的完整覆盖；subagent 的专项审核不替代这项责任，未提出问题不代表未检查的部分正确。
+**If correcting one view breaks another**, hold the cameras fixed. Trace the disputed feature and stable references outside it, distributed across the frame and at different depths. A local discrepancy calls for checking the geometry across views. Cut through the changing region and revise guide curves, sections or patch boundaries if the existing controls cannot express both observed shapes. Recheck every matched camera showing the revised feature or a change in what it hides or reveals before extending dependent work.
 
-任务开始时不默认创建模型审核者；确有资料歧义时可委派独立参考分析。提供明确问题、原始依据和当前成果，让审核者独立指出具体差异及影响。修正后复查相关问题，或以证据回应；不把局部结论扩大为整栋通过。复查可沿用同一审核者，复杂项目最终复核可换新审核者。工具不可用时直接核验并说明独立审核未完成。
+Recalibrate a camera only when the independent references outside the disputed feature show a consistent projection error. Retain the original view, save the recalibration under a separate name, test it on the same references and identify the final view used for that photo. If those references are insufficient, consult other photographs, drawings or dimensions. Discuss ambiguity that still affects the main form or use. With a single view or a description, use available cuts, dimensions and spatial relationships and state the limits of the evidence.
 
-## 按需使用本 skill 的资源
+## Construct and organize editable assemblies
 
-仅加载当前问题需要的内容。入口确定任务目标、范围及成果要求；参考文件和脚本提供可选方法，不附加质量分档或通用审批流程。
+Build a representative junction before repeating it. Identify the continuous member, the terminating member and any intentional opening or gap. Generate adjoining parts from a common edge, finished face or host opening. Inspect thickness, setbacks, support and termination in close views and actual cuts. Sample both typical and changing locations. Isolate suspect solids, measure gaps, overlaps or protrusions in the saved geometry, and distinguish intended clearances and bearings from errors. Repair the generating boundary and remeasure at the same cuts, including ends and variants.
 
-| 需要解决的问题 | 资源 |
-|---|---|
-| 软件接口、保存、显示或执行陷阱 | `references/application-tools.md`；Rhino 的具体机制见 `TOOLING.md`，Blender 使用其实际可用接口。 |
-| 定义性轮廓、开口或多视图存在疑问 | `references/form-verification.md`。 |
-| 测量、尺度转移或来源冲突 | `references/checks.md`；建筑类型推断需要时读 `references/typological-constraints.md`。 |
-| 空间装配或构件接合不明确 | `references/architectural-construction-logic.md`。 |
-| 材质、纹理尺度、映射或显示异常 | `references/material-review-display.md`。 |
-| 需要组织专项证据或独立检查 | `references/strict-review.md`（历史文件名，现为专项核验索引）、`REVIEWER.md`；`tools/review_packet.py` 可选。 |
+Model recognizable components as complete assemblies. Check position, number, section, level and connection against evidence. Follow circulation over its full route, width and served levels, including protection, thresholds and support. Where necessary parts are obscured, use compatible editable details, mark the inferred location and basis, and identify unresolved proprietary or concealed details. Assess evidence and construction plausibility separately. For component-specific checks, including stairs, landings, handrails and lifts, see [Architectural construction logic](references/architectural-construction-logic.md).
 
-## 交付
+Decide how to select, control and repeat the first representative assembly. For revisions, inspect the existing layer tree, block definitions and groups, and reuse suitable conventions.
 
-**最终交付前，对“成果应当具备什么”中的所有适用要求做一次覆盖复核。** 可复用当前仍有效的检查结果，补查遗漏及修改影响的部分，不要求每项单独调用工具或写报告。明确错误须修正，未检查或未解决的内容不得默认通过或声称全部完成。核对实际保存模型、视图与图片的一致性，说明推断和剩余限制。阶段预览标为阶段成果；局部修改只更新受影响内容，不自动重跑全套检查。
+- Use true Rhino parent and child layers organized around visibility and locking. Keep the top level manageable, name objects that share a layer, and put guide curves and sections on switchable control layers.
+- Use a named block definition with a stable insertion point for approved types that should change together. Place instances, model real variants separately, and keep individually shaped parts editable.
+- Use named groups for assemblies that should be selected together while their members retain individual layers, materials and geometry.
 
-- **原生模型**：`.3dm` 或 `.blend`，包括语义组织、可找到的关键控制、材质与可访问／打包的资源。保存后实际回读，核查单位、主要对象、材质和视图，打开即可查看完整主体。临时测试不得覆盖用户原有修改。
-- **主视角与辅助视角渲染图**：至少交付两张 PNG／JPG，包含一张主视角和至少一张辅助视角，均由最终交付模型实际渲染。照片任务的主视角匹配主参考的观察方向、投影、画幅比例与主体构图；辅助视角补充主视角难以判断的空间深度、体块关系、屋顶或背面，避免只换裁切或重复同一信息。有对应参考时作可比核对，无对应参考时用于展示空间完整性，不声称已获照片验证。口述任务选取能表达设计意图的主视角和互补视角。主图遮挡或裁切妨碍完整查看时，辅助图须展示完整主体。两类图均保留材质表现，模型中保存各自的命名相机／视图及必要渲染设置；相机参数、白模检查截图或生成式图片均不能替代实际渲染图。
-- **简短交接说明**：列出模型、主辅视角渲染图和必要资源的位置，两类图各自的相机／视图名称、主参考、关键参数入口、影响理解的推断和剩余限制。过程台账按实际需要保留，不作为成果完整度的替代指标。
+## Review the whole agreed scope
+
+Verify each applicable requirement on the model. A recognizable overall silhouette can still contain a consequential local error.
+
+- **Form and dimensions.** Verify overall proportions, distinguishing local features, openings, masses and spatial organization. Measure explicit dimensions, counts, levels and spacing on the geometry. Reconcile partial and overall dimensions and resolve conflicting evidence at its source.
+- **Assembly and detail.** Within whole-building scope, include floor slabs at each level, applicable circulation, ground contact or supports, and roof closure. Model the interior structure to the agreed extent and evidence. Resolve visible facade divisions, frames, returns, depths, openings and connections. Use geometry for detail affecting silhouette or usable space and materials for fine surface texture.
+- **Materials and site.** Assign appropriate optical and surface properties, texture scale, direction and mapping. Record texture or procedural material sources and identify inferred appearances. Build the agreed surroundings and check the building's relationship to terrain and paving. See [Material review](references/material-review-display.md).
+- **Editability and presentation.** Locate the controlling dimensions, forms and modules. Confirm that systems, parts and assemblies can be selected and modified, assets resolve, and named views reproduce the agreed renders. Check formal drawings against the selected scope.
+
+Use independent review where it can prevent consequential rework. At intake, delegate source interpretation only for genuine ambiguities. Before developing dependents of a complex form control or repeating a complex junction, give a separate reviewer the source evidence and corresponding model views or cuts. Ask for specific discrepancies, consequences and limits of visibility. Use review at meaningful checkpoints, including final review as warranted, and combine overlapping checks. Recheck corrections or respond with evidence. The model author remains responsible for the entire scope. If delegation is unavailable, check directly and disclose that independent review was unavailable. See [Reviewer instructions](REVIEWER.md), [Focused review](references/strict-review.md) and the optional [review packet helper](tools/review_packet.py).
+
+## Deliver from the final saved model
+
+Return to the original files in page order. Locate every recognizable supplementary detail affecting form or construction, and every user-marked area, in the saved model, its cuts or its actual views. For each agreed photo camera, compare the final base render with its original. Include foreground and background relationships within scope. Revisit prior discrepancies at the same edges, openings or cuts. Follow changes through shared controls, block instances, interfaces and neighboring parts. From the last saved model regenerate affected renders and drawings, then update their comparisons, photorealistic images and PDFs. Reuse checks only where the change has no effect.
+
+**Continue correcting clear discrepancies that the available evidence can resolve.** A progress preview may show work still under correction. If remaining uncertainty changes the main form or use, discuss the specific alternatives and evidence needed before proceeding with the dependent work. At delivery identify other inferences by location, basis and the material that could verify them.
+
+- **Native model.** Deliver the editable native file (`.3dm` for Rhino, `.blend` for Blender) with named controls, materials and accessible or packed assets. Reopen it and check the units, main objects, materials and named views. Confirm that the opening view shows the entire modeled subject. Test parent-layer visibility, shared definitions across repeated instances and membership of selected groups. Try edits to a definition in a copy. Correct organization errors and reopen to verify. Protect the user's existing edits during tests.
+- **Camera outputs.** Render each agreed camera from the final model and preserve its named view and settings. Match reference direction, projection, aspect ratio and crop on photo work. For description-led work use the agreed views to show design intent. Keep extra diagnostic views as working material.
+- **Formal drawings, when selected.** Create named views and layouts in the same Rhino file. Cut plans and sections through the actual model, project elevations orthographically, and save viewports, scales and print settings. Mark cut location and direction on associated plans. A full set covers applicable floors, elevation directions and key sections. For a partial commission produce the selected sheets.
+  - Dimension overall plan length and width, major segments, grid spacing where applicable and critical clear dimensions. Attach extension lines to the measured axes, faces or edges. Elevations show principal levels, roof edge and overall height. Dimension relevant openings and offsets. Sections show the zero datum, internal and external ground levels, floors and roof, floor-to-floor and critical clear heights, plus level changes, headroom or projections where applicable.
+  - Use editable, geometry-derived dimensions. State units, match precision to the source and annotate provisional values. Reconcile dimension chains and level differences. Use heavy outlines and solid fills for cut solids, keep openings clear, draw glazing and frames lightly and distinguish cut, visible and overhead edges. Print the selected layouts to PDF and inspect every page at its intended sheet size. Check scale, dimension text and extensions, fills, openings, collisions and clipping, then correct and re-export.
+- **Photorealistic presentation for every agreed camera.** For photo work, compose one page per camera in this order: original photograph, same-camera base render of the final model, and photorealistic image. Verify the base render first, then use it as the image-generation input with camera, crop and building geometry locked. Check all three images. If image generation changes the architecture, regenerate the image. If the base render disagrees with established evidence, repair the model and update the affected outputs.
+  - Follow the [MIR visual reference](https://www.mir.no/) with restrained color, natural light and consistent grading across views. Specify weather, light direction and palette for each image. Align sky brightness, shadows and reflections with the same moment and retain material texture, roughness and scale. For exteriors, ground the building in the observed terrain, street and surrounding context. For interiors, show appropriate activity and visible surroundings. Label inferred entourage as illustrative and preserve legibility of openings, circulation and junctions. The modeled site follows the agreed scope.
+  - Apply directional motion blur to **every depicted person**, indoors and outdoors. Match blur to movement, speed and distance while keeping posture and scale legible. Inspect each image enlarged and correct frozen figures or blur crossing architectural edges.
+- **Handoff.** List the native model, camera renders and comparisons, key editing controls, and any selected layouts and drawing PDFs. Rate completion by actual building part or space. For each, state the comparison source, what matches, remaining differences and confidence in the evidence. Report the checks actually completed and any outstanding limitations.

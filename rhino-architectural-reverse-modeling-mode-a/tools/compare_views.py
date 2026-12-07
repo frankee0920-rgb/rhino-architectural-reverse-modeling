@@ -3,8 +3,14 @@ import argparse, json
 from pathlib import Path
 from PIL import Image, ImageChops, ImageFilter, ImageOps, ImageStat
 
-def fit_same(img, size):
-    return ImageOps.fit(img.convert("RGB"), size, method=Image.Resampling.LANCZOS)
+def fit_full_frame(img, size):
+    scaled = ImageOps.contain(img, size, method=Image.Resampling.LANCZOS)
+    left = (size[0] - scaled.width) // 2
+    top = (size[1] - scaled.height) // 2
+    frame = Image.new("RGB", size, (128, 128, 128))
+    frame.paste(scaled, (left, top))
+    return frame, [left, top, left + scaled.width, top + scaled.height]
+
 
 def edge(img):
     g = ImageOps.grayscale(img)
@@ -24,8 +30,12 @@ def main():
     mod0 = Image.open(args.model).convert("RGB")
     target = ref0.size
 
-    ref = fit_same(ref0, target)
-    mod = fit_same(mod0, target)
+    ref = ref0
+    mod, model_bounds = fit_full_frame(mod0, target)
+    same_aspect = ref.width * mod0.height == ref.height * mod0.width
+    if not same_aspect:
+        print("Aspect ratios differ. Full frames are retained; gray bars mark padding.")
+        print("Match the source framing before interpreting overlays as geometric evidence.")
 
     ref.save(out/"reference_normalized.png")
     mod.save(out/"model_normalized.png")
@@ -61,8 +71,13 @@ def main():
     metrics = {
         "reference_size": target,
         "model_original_size": mod0.size,
-        "mean_absolute_pixel_difference_0_255": stat.mean[0],
-        "note": "Supporting evidence only; lighting/background differences can dominate this metric."
+        "model_content_bounds_xyxy": model_bounds,
+        "aspect_ratios_match": same_aspect,
+        "mean_absolute_pixel_difference_0_255": stat.mean[0] if same_aspect else None,
+        "note": (
+            "Full frames retained. No difference metric for mismatched aspect ratios. "
+            "Lighting and background can dominate the metric even with matching aspect ratios."
+        )
     }
     (out/"comparison_metrics.json").write_text(
         json.dumps(metrics, ensure_ascii=False, indent=2), encoding="utf-8")

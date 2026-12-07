@@ -185,7 +185,38 @@ that the architectural assembly is spatially and logically valid.
 A model can be visually similar and still fail if the junction logic is
 fundamentally wrong.
 
-## 10. Assessment and correction
+For each junction, determine which component continues, which terminates against
+it and where a gap or opening is intentional. Generate adjacent parts from a
+shared edge, finish face or host opening. Check a typical location and any point
+where the junction changes. Trace corners, opening perimeters, frame ends and
+finish edges to their supports. If the condition is unclear, isolate the
+neighbors in the saved model. Cut before, through and after the junction and
+measure the gap, overlap or projection. Distinguish intentional joints, bearings,
+stairwells and cantilevers from unsupported ends, duplicate material or unintended
+protrusions. Revise the generating boundary, measure again at the same cuts and
+check affected ends and variants.
+
+## 10. Circulation assemblies where included
+
+**Stairs and steps.** Follow the full walking route one flight at a time. Track
+the same first or last tread, landing edge and threshold in plan, elevation and
+section through to the floor. Confirm contact across the entire usable width,
+including both sides of an oblique flight. Trace the flight and landings to
+their supports. On each side check the open-edge protection and graspable
+handrail. Distinguish solid guards, open balustrades and wall-mounted handrails;
+inspect turns, landing edges and rail terminations. Preserve clear openings at
+doors and along the circulation route. Recheck all of these junctions if a
+landing moves.
+
+**Lifts.** Determine which floors each lift serves. Check the shaft and slab
+openings, a car located at one stop inside the shaft, and landing doors and
+frames at every served level. Check each threshold against the waiting-area floor.
+Follow specific evidence for the equipment. Where a necessary connection is
+hidden, use an editable, compatible inference and record its location and basis.
+Identify unresolved proprietary dimensions and concealed details. Keep basic
+access and protection geometry visible and inspectable.
+
+## 11. Assessment and correction
 
 Distinguish fidelity to the sources from construction plausibility. Check the
 actual role, location, count, section, level and connections of relevant elements;
@@ -198,7 +229,7 @@ required. Correct repeated errors at their shared control before propagating the
 Choose priorities by their effect on the building and dependent work, not by a
 fixed sequence of systems.
 
-## 13. No Visual Cheat Rule
+## 12. Geometry visible in the reference
 
 The following must never be used as substitutes for correct architectural
 geometry:
@@ -215,25 +246,6 @@ geometry:
 If the reference shows a real recess, opening, slab, railing, wall, or window
 relationship, model it as real geometry to the detail required by SKILL.md and the user's scope.
 
-## 14. Objective Adaptability
+## 13. Applicability
 
-These rules remain building-type neutral.
-
-Do not hard-code assumptions such as:
-
-- every façade is curtain wall;
-- every repeated bay has the same width;
-- every balcony is recessed;
-- every building uses a frame structure;
-- every window is centered in a wall;
-- every floor is a typical floor.
-
-Instead:
-
-1. identify evidence;
-2. determine the applicable architectural system;
-3. apply the correct system logic;
-4. preserve uncertainty where evidence is insufficient.
-
-Behave like an architect applying transferable construction knowledge, not like
-a benchmark-specific script.
+Identify the system from the building’s evidence and intended use. Allow real variation in bays, openings, enclosure and structure. Record consequential uncertainty where a source cannot resolve the system.

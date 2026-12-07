@@ -44,12 +44,15 @@ neither. For oral-only tasks, use the user's conditions and intent.
 - For materials and scene: inspect actual assignment, optical/surface properties,
   pattern existence, scale/mapping and promised context. Scene richness cannot
   excuse building errors. Use `references/material-review-display.md` as needed.
-- For delivery: inspect the saved native file, resources and actual rendered
-  images. Every task needs a rendered primary view and at least one complementary
-  rendered view, with both recoverable cameras/views in the model. For photo tasks
-  the primary matches the main reference; for oral-only tasks it expresses the
-  design intent. Check that supplementary views reveal useful spatial information.
-  A saved camera, clay capture or generated picture alone is incomplete.
+- For delivery, inspect the saved native file, required resources and actual model
+  render for every agreed viewpoint. Restore each camera and its render settings.
+  For photographs, compare each final render directly with its corresponding
+  source, including foreground and background relationships within scope.
+  For a brief without photographs, check the agreed views against the user's
+  design intent. Inspect the selected formal drawings and their PDF if requested.
+  Verify the photorealistic presentation against its verified base render.
+  Recheck previously discrepant locations and any views or drawings affected by
+  changes to shared controls, block definitions or junctions.
 
 For a targeted review, conclude only about the assigned scope. A delivery review
 covers every applicable outcome dimension in SKILL.md; do not let one strong
