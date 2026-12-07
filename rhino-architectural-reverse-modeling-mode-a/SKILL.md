@@ -8,7 +8,7 @@ description: >
 
 # Architectural reverse modeling
 
-Version 2026-12-07.02
+Version 2026-12-07.03
 
 Use the building evidence or the user's design intent to produce a detailed, editable architectural model. Apply the same accuracy standard throughout. Choose construction methods for the building at hand. Combine checks or reuse findings while their evidence and geometry remain valid. Before extending work that depends on a judgment, state its basis and test the current geometry in a way that could reveal an error. Identify the actual feature compared, correct significant mismatches and recheck the affected geometry.
 
@@ -34,6 +34,8 @@ For a spoken, written or dimensional brief, translate intent into dimensions, sp
 ## Choose the controls before subdividing the form
 
 For every component, read the same junction with its neighbors in plan, elevation and section, then check it in perspective or against the site photo. Track a common endpoint, edge or opening. Extract a working view or cut where a junction is hidden. Identify which relationships come from the source and which can only be tested for internal consistency.
+
+Surface fairness is a basic modeling requirement wherever the design calls for a smooth freeform surface. Shape the parent surface so its sections turn smoothly and its curvature varies without unintended ripples, dents or bulges. Preserve intentional ridges, folds and changes of concavity supported by the sources or brief. Treat illustrative markups as design intent unless the user identifies them as measured profiles.
 
 Before panelizing, arraying or populating a building part, explain which spaces, dimensions and junctions govern it, which elements follow them and where a further view or cut is needed. Choose controls independently by part and check their interfaces where systems meet.
 
@@ -72,6 +74,7 @@ Decide how to select, control and repeat the first representative assembly. For 
 Verify each applicable requirement on the model. A recognizable overall silhouette can still contain a consequential local error.
 
 - **Form and dimensions.** Verify overall proportions, distinguishing local features, openings, masses and spatial organization. Measure explicit dimensions, counts, levels and spacing on the geometry. Reconcile partial and overall dimensions and resolve conflicting evidence at its source.
+- **Freeform surface fairness.** Before detailing and again on the saved model, cut neighboring sections through transitions in more than one direction and inspect the surface between them with reflection stripes or a curvature diagnostic. If either check reveals an unsupported irregularity, revise the controlling geometry and repeat the checks and affected camera comparisons before delivery.
 - **Assembly and detail.** Within whole-building scope, include floor slabs at each level, applicable circulation, ground contact or supports, and roof closure. Model the interior structure to the agreed extent and evidence. Resolve visible facade divisions, frames, returns, depths, openings and connections. Use geometry for detail affecting silhouette or usable space and materials for fine surface texture.
 - **Materials and site.** Assign appropriate optical and surface properties, texture scale, direction and mapping. Record texture or procedural material sources and identify inferred appearances. Build the agreed surroundings and check the building's relationship to terrain and paving. See [Material review](references/material-review-display.md).
 - **Editability and presentation.** Locate the controlling dimensions, forms and modules. Confirm that systems, parts and assemblies can be selected and modified, assets resolve, and named views reproduce the agreed renders. Check formal drawings against the selected scope.
