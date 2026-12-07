@@ -1,102 +1,45 @@
-# Rhino Architectural Reverse Modeling — Mode A
+# Rhino Architectural Reverse Modeling · 建筑逆向建模
 
-[中文](#中文说明) · [English](#english)
+根据照片、图纸、尺寸、口述或文字设计说明，在 Rhino 中建立准确、精细、可继续编辑的建筑模型。默认通过 Rhino MCP 建模，交付原生 `.3dm`。用户指定其他软件时，沿用约定的软件。
 
-## 中文说明
+Build accurate, detailed, editable architectural models in Rhino from photographs, drawings, dimensions, or a spoken or written brief. The default workflow uses Rhino MCP and delivers a native `.3dm` file. An explicitly requested modeling application takes precedence.
 
-一个面向 Codex / Claude Code 的建筑反向建模 skill：根据照片、口述或文字描述、尺寸和平立剖资料，建立**准确、精细、可编辑**的建筑模型。默认使用 Rhino MCP 并交付 `.3dm`；用户明确指定其他软件时沿用其选择。
+## 开工与核对 · Scope and verification
 
-它不是摄影测量工具，也不是固定步骤的建模教程。Skill 约定成果质量、证据边界和交付要求，同时让模型根据建筑特征自主选择几何方法、工具与执行顺序。
+| 中文 | English |
+| --- | --- |
+| 开工时确定交付哪些机位、需要哪些正式平面／立面／剖面。已经说明的选择直接沿用。即使只出一个机位，其余资料仍参与建模核对。 | Agree on the delivery views and any formal plans, elevations, or sections at the start. Carry forward choices already made. Even when only one view is requested for delivery, use the other references to check the model. |
+| 先从资料判断建筑由哪些几何关系控制。异形曲面以轮廓、截面、开口边缘和真实折痕确定走势与分面；推定的部位注明依据。 | Identify the geometry that controls the building from the sources. For freeform surfaces, use profiles, sections, opening boundaries, and evidenced creases to determine shape and patch boundaries. Identify inferred features and their basis. |
+| 照片任务保存匹配原照的机位，在主体成形、批量细化前、相关修改后及交付前，用固定机位的实际模型图逐张对照原照。某个机位暴露出有依据可纠正的明显偏差，就修模并复查所有受影响机位。口述任务则用约定尺寸和空间关系核验。 | For photo-based work, save cameras matched to the source photographs. Compare actual model views with their references when the main form is established, before detailing at scale, after relevant edits, and before delivery. Correct significant mismatches that the evidence can resolve and recheck every affected view. For brief-driven work, verify agreed dimensions and spatial relationships. |
+| 从最终保存的文件回读模型和命名视图。照片任务按约定机位提供原照、同机位模型基础渲染和写实表现的对照页。选定的正式图纸配可编辑标注、布局和打印 PDF。交接时指出关键编辑入口与剩余推定。 | Reopen the saved native file and verify the model and named views. For each agreed photographic view, deliver a sheet with the source photograph, the matched base render, and the photorealistic presentation. Requested formal drawings include editable dimensions, layouts, and printed PDFs. The handoff identifies the main editing controls and remaining assumptions. |
 
-### 核心能力
+## 安装与使用 · Installation and use
 
-- 从单张或多张照片中辨认主体轮廓、开口、体块、遮挡、投影和空间关系。
-- 把口述设计、尺寸和混合资料转成可修改的控制几何与构件系统。
-- 区分用户给定、图像量取和建筑逻辑推断，不把未知信息包装成实测结果。
-- 检查主体形态、尺度、建筑装配、交通联系、材质映射、场地关系和可编辑性。
-- 交付可回读的原生模型、命名视图、最终模型实际渲染的主视角与辅助视角，以及简短交接说明。
-- 在高返工风险节点使用可选的独立审核与图像比较工具，避免把流程完成当成模型准确。
+下载或克隆本仓库，将整个 `rhino-architectural-reverse-modeling-mode-a` 文件夹放入项目的 Skill 目录。Codex 项目使用 `.agents/skills/`，Claude Code 项目使用 `.claude/skills/`。如需供多个项目使用，可选用宿主的用户级 Skill 目录。
 
-### 仓库结构
+Download or clone this repository and copy the entire `rhino-architectural-reverse-modeling-mode-a` folder into your project's skill directory. Use `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. For use across projects, use the host's user-level skill directory.
 
-```text
-rhino-architectural-reverse-modeling-mode-a/
-├── SKILL.md
-├── REVIEWER.md
-├── TOOLING.md
-├── references/
-│   ├── application-tools.md
-│   ├── architectural-construction-logic.md
-│   ├── checks.md
-│   ├── form-verification.md
-│   ├── material-review-display.md
-│   ├── strict-review.md
-│   └── typological-constraints.md
-└── tools/
-    ├── compare_views.py
-    ├── reference_prep.py
-    ├── register_capture.py
-    └── review_packet.py
-```
-
-- [`SKILL.md`](rhino-architectural-reverse-modeling-mode-a/SKILL.md)：任务边界、质量目标、验证原则、资源路由与交付要求。
-- `references/`：按需加载的形态、尺度、构造、材质、软件接口与专项核验知识。
-- `REVIEWER.md`：面向独立审核者的检查指引。
-- `TOOLING.md`：Rhino MCP 的执行、显示、保存和回读注意事项。
-- `tools/`：可选的参考图预处理、视图比较、捕捉配准和审核包工具。
-
-### 安装
-
-Codex 项目级安装：
-
-```bash
+```sh
 git clone https://github.com/frankee0920-rgb/rhino-architectural-reverse-modeling.git
-cp -r rhino-architectural-reverse-modeling/rhino-architectural-reverse-modeling-mode-a \
-  /path/to/your-project/.agents/skills/
 ```
 
-Claude Code 项目级安装：
+在宿主中启用 Rhino MCP 并连接目标 Rhino 文档，然后提供项目资料、已知尺寸及所需成果。可选辅助脚本使用 Python 3；图像工具使用 Pillow，配准工具另需 NumPy。
 
-```bash
-cp -r rhino-architectural-reverse-modeling/rhino-architectural-reverse-modeling-mode-a \
-  /path/to/your-project/.claude/skills/
-```
+Enable Rhino MCP in the host and connect it to the intended Rhino document. Supply the project references, known dimensions, and desired deliverables. Optional helpers use Python 3. Image tools use Pillow, and the registration helper also requires NumPy.
 
-也可以把该文件夹复制到宿主的用户级 skills 目录。
+## 文件导览 · File guide
 
-### 使用方式
+| 文件 / File | 中文 | English |
+| --- | --- | --- |
+| [SKILL.md][skill] | 开工问答、形体控制、逐机位验证及交付条件。 | Intake questions, form controls, per-view verification, and delivery criteria. |
+| [references/][refs] | 按项目需要查阅尺度、构造、形体、材质和软件接口。 | Consult as needed for scale, assembly, form, materials, and application interfaces. |
+| [REVIEWER.md][review] | 独立复核者的检查方法与证据要求。 | Instructions and evidence requirements for an independent reviewer. |
+| [TOOLING.md][tooling] · [tools/][tools] | Rhino 操作说明，以及参考图预处理、视图比较、配准与复核材料整理工具。 | Rhino operating notes and helpers for reference preparation, view comparison, registration, and review packets. |
 
-提供以下信息中的任意组合：
+许可证 / License · MIT
 
-- 建筑照片或平、立、剖图；
-- 口述或文字设计要求；
-- 已知尺寸、层高、层数或标高；
-- 目标软件、建模范围、场景范围与交付要求。
-
-示例：
-
-> 根据这些照片，在 Rhino 中建立精细化建筑模型。总高 36 米，完成整栋外观和近场铺地；内部按资料能够判断的关系概括。保留主要形态和幕墙模块的编辑控制，交付 `.3dm`、匹配第一张照片的主视角渲染、一个互补辅助视角和简短交接说明。
-
-### 环境与依赖
-
-- 支持 skills 的 Codex、Claude Code 或兼容宿主。
-- 使用 Rhino 路径时，需要可用的 Rhino MCP 连接；本仓库不附带 Rhino 或 MCP 服务端。
-- 辅助脚本需要 Python 3；图像工具另需 Pillow 和 NumPy：
-
-```bash
-python -m pip install pillow numpy
-```
-
-`TOOLING.md` 中的经验主要来自 Rhino 8。单张照片不能唯一恢复隐藏几何或绝对尺度；Skill 会要求使用已知尺度、明确的暂定尺度，或标注合理推断。
-
-## English
-
-This repository contains a Codex / Claude Code skill for producing accurate, detailed, and editable architectural models from photographs, written or spoken briefs, dimensions, and mixed references. Rhino MCP and native `.3dm` delivery are the default; an explicitly requested alternative application is preserved.
-
-The skill defines outcome quality, evidence boundaries, validation, and deliverables without forcing a rigid modeling sequence. It includes focused references for form verification, scale transfer, architectural assembly, materials, tool behavior, and independent review, plus optional Python helpers for image preparation and comparison.
-
-Install the `rhino-architectural-reverse-modeling-mode-a` folder in your host's project-level or user-level skills directory. For the full operating contract, start with [`SKILL.md`](rhino-architectural-reverse-modeling-mode-a/SKILL.md).
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+[skill]: rhino-architectural-reverse-modeling-mode-a/SKILL.md
+[refs]: rhino-architectural-reverse-modeling-mode-a/references/
+[review]: rhino-architectural-reverse-modeling-mode-a/REVIEWER.md
+[tooling]: rhino-architectural-reverse-modeling-mode-a/TOOLING.md
+[tools]: rhino-architectural-reverse-modeling-mode-a/tools/

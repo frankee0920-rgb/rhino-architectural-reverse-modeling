@@ -39,6 +39,8 @@ def measure(path, threshold, band):
     # content and ground shadow do not pull the top edge
     sub = a[:, x_lo + 40:x_hi - 40] if x_hi - x_lo > 120 else a[:, x_lo:x_hi + 1]
     ys = [y for y in range(h) if sub[y, :].min() < threshold]
+    if not ys:
+        raise SystemExit("no top edge found within the measured span -- check features and threshold")
     return im, (w, h), x_lo, x_hi, ys[0]
 
 
@@ -63,13 +65,13 @@ def main():
     print("raw capture      : %dx%d" % size)
     print("building extent  : x %d..%d  width %d  top %d" % (x_lo, x_hi, bw, top))
     print("expected width   : %.1f" % a.expect_width)
-    print("lens correction  : %.5f" % factor)
+    print("width ratio      : %.5f" % factor)
 
     if abs(bw - a.expect_width) > a.tolerance:
         print()
         print("*** SCALE DRIFT — %.1f px off. Do NOT crop. ***" % (bw - a.expect_width))
-        print("The viewport pixel size or the capture width changed. Multiply the")
-        print("lens by %.5f, re-capture at the SAME requested size, and re-run." % factor)
+        print("Check capture size, viewport framing, and measurement features.")
+        print("Verify the saved camera against stable references at different positions and depths.")
         return 1
 
     cx, cy = int(round(x_lo - a.ref_x)), int(round(top - a.ref_y))

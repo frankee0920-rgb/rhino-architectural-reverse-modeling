@@ -26,7 +26,7 @@ file supplies execution guidance, not a separate review procedure.
 
 ## Rhino
 
-Read relevant sections of `TOOLING.md` before the corresponding operation.
+Read relevant sections of [TOOLING.md](../TOOLING.md) before the corresponding operation.
 Its documented traps concern Rhino, especially capture scale, material mapping,
 view frusta and saved views. Use semantic layers and object attributes, blocks
 for suitable repetitions, and appropriate curves/surfaces/solids/meshes. Apply
@@ -45,6 +45,4 @@ they affect the intended assembly. An intentionally open surface is not a failed
 solid. Use a neutral solid/clay view to inspect geometry and a suitable material
 view to inspect surfaces; do not copy Rhino display-mode names or capture macros.
 Save the native `.blend`, retain or pack required resources, and restore a usable
-saved design/reference view. Save the primary and supplementary cameras and render
-settings needed to reproduce both delivered images, and inspect the actual renders
-from the saved final geometry.
+saved design/reference view. Save the camera and render settings for each agreed viewpoint. Inspect the actual renders from the saved final geometry.

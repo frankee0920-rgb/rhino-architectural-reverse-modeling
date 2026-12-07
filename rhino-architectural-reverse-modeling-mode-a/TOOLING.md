@@ -1,8 +1,8 @@
 # Tooling
 
-**Rhino execution reference — revised 2026-09-10**
+Rhino execution reference.
 
-SKILL.md defines outcomes and scope. Read relevant sections when a Rhino
+[SKILL.md](SKILL.md) defines outcomes and scope. Read relevant sections when a Rhino
 operation needs them; this reference does not add a mandatory review process. Photo-specific camera
 recipes apply only when a photo is being matched. For oral modelling choose a
 usable design view rather than inventing a reference station point.
@@ -16,7 +16,7 @@ rather than treating historical examples as installed configuration.
 | Tool | Purpose |
 |---|---|
 | `tools/reference_prep.py` | source metadata, FAR image, MID grid crops, custom NEAR crops |
-| `tools/compare_views.py` | normalized pair, side-by-side, 50% overlay, abs difference, edge maps, metrics JSON |
+| `tools/compare_views.py` | full-frame pair, side-by-side, 50% overlay, difference and edge maps; mismatched aspect ratios are padded and flagged, with no difference score |
 | `tools/register_capture.py` | register a capture on visible features **and detect scale drift** |
 | `tools/review_packet.py` | optional evidence packet by `--purpose`; legacy gate/level arguments remain accepted |
 
@@ -116,8 +116,7 @@ When a photo comparison depends on accurate capture scale, `tools/register_captu
 can measure the building's pixel extent against an expected value and refuse
 cropping on drift. Use it or an equivalent check when scale is uncertain; it is
 not required on every capture. Reuse crop offsets only while framing remains
-verified. A reported lens correction is diagnostic, not permission to alter the
-camera automatically.
+verified. A measured width ratio is diagnostic. Confirm that the camera is wrong independently before refitting it.
 
 # 4. Camera — store two separate things
 
@@ -139,11 +138,9 @@ Use source cues and other supported views to separate them. Do not refit the cam
 automatically to make each geometry change look correct; hold it comparable when
 evaluating shape, and revise projection separately when evidence warrants it.
 
-A named view is storage, not state. The camera for the **primary** reference has
-one extra requirement at handover: restore it into the Perspective viewport as
-the last action before saving, so the delivered file opens on it. See
-`SKILL.md` §交付. Orbiting after the restore and saving again silently
-undoes it — verify by reopening, not by remembering.
+Save a restorable named view for every agreed delivery camera. Restore a useful
+opening view that shows the subject before saving and verify that the file
+reopens as intended. See [SKILL.md](SKILL.md).
 
 Match the projection shown by the source. Parallel verticals may indicate
 perspective correction or a shifted view; converging verticals require a matching
@@ -193,15 +190,14 @@ cannot be edited. Guard here, not at handover.
   queries or batch validation for validity, intended solid/open state, naked edges
   and dimensions. Inspect representative junctions and suspect operations; no
   separate report or API call is required for every repeated component.
-- **Batch heavy booleans.** 229 cutters against one solid timed out. Batch, and
+- **Batch heavy booleans.** If many cutters against one solid time out, batch them and
   verify after each batch so a failure is localized.
 - **Instance repeated elements** with semantic master names. Never array an
   unverified master.
 - **Block material inheritance needs inspection.** Definition geometry can retain
   its own material/layer source, so changing the instance layer may not change its
   appearance. Inspect the material source and one actual instance; configure the
-  master or inheritance deliberately. In a recorded failure, mullions retained
-  the default layer material despite correctly organized instance layers.
+  master or inheritance deliberately.
 - **Material creation does not prove the required pattern exists.** Where a bitmap
   is needed, verify actual assignment, accessible image and mapping; a successful
   colour/transparency call does not set the bitmap. Uniform surfaces and native
@@ -219,7 +215,7 @@ cannot be edited. Guard here, not at handover.
 
 # 6. The delivered camera lives in the file, not the session
 
-The handover requirement in `SKILL.md` §交付 is about the **saved
+The handover requirement in the delivery instructions in [SKILL.md](SKILL.md) is about the **saved
 file**. Asking the running session what its camera is answers a different
 question, and the two come apart silently.
 
@@ -310,8 +306,7 @@ horizon row = top / (top - bot) * H_px
 f_px        = H_px * near / (top - bot)
 ```
 
-In production both matched a measured silhouette apex to within 1 px on the first
-try, with no iteration.
+Check the predicted horizon and feature locations against the actual source and capture.
 
 ## 6.2 The two real traps
 
@@ -338,19 +333,6 @@ Guard, immediately before the final save: assert the viewport carries the name
 you address it by, assert the projection is the one you intend, and check
 `DocumentModified` *after* the save — a `True` means something changed the
 document afterwards, and whatever the user saves next is not what you verified.
-
-*Production failure, and a retraction.* Two-point perspective was toggled on
-mid-session from the Rhino UI. One comparison capture came back at a completely
-different scale and horizon, and twenty minutes went into "fixing the camera".
-The lesson was then written into this file as *"two-point perspective is a trap;
-it forces a symmetric frustum; use a horizontal camera axis instead"* — and every
-clause of that is wrong. It is the correct projection for this class of
-reference, it accepts an asymmetric frustum, and the horizontal-axis camera **is**
-a two-point perspective. The building was consequently delivered on a camera that
-showed half of it. A write-up that turns a state-management incident into a
-verdict on the feature is worse than no write-up: it steers the next session away
-from the only mechanism that frames a tall building correctly from a real eye
-height.
 
 # 7. Session hygiene
 

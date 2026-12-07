@@ -46,7 +46,13 @@ def main():
         "objects": load_json(args.object_list_json),
         "depth_contract": load_json(args.depth_contract_json),
         "checkpoint": args.checkpoint,
-        "review_instruction": "Use REVIEWER.md for the assigned question. Inspect actual evidence, not modeler justification. This optional packet neither imposes review stages nor proves completion. Obtain missing relevant evidence; report limitations. Delivery includes the native model, actual main-view render and saved camera/view."
+        "review_instruction": (
+            "Use REVIEWER.md for the assigned question. Compare the user's original "
+            "sources with actual model evidence. Obtain missing relevant evidence "
+            "and report any limitations. For delivery, inspect the saved native "
+            "model, the actual render and saved camera for every agreed viewpoint, "
+            "and the formal drawings and presentation outputs in the agreed scope."
+        )
     }
     Path(args.out).write_text(json.dumps(packet, ensure_ascii=False, indent=2), encoding="utf-8")
     print(Path(args.out).resolve())

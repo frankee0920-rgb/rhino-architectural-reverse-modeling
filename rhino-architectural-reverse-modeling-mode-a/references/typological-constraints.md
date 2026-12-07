@@ -1,13 +1,8 @@
 # Typological Constraints
 
-Numbers, not labels. A building type is useful in reverse modeling because it
-carries falsifiable dimensional expectations — so state them as ranges and use
-them to **rule things out**.
+Consult only the building type and relationships relevant to the question. Typical dimensions suggest interpretations to test against building-specific evidence. These figures are approximate and depend on place, period, programme and construction system. Units are metres except where indicated.
 
-All values in metres. Ranges are ordinary practice, not absolute limits; a value
-outside a range is a question, not a verdict.
-
-## 1. Universal scale references
+## 1. Approximate scale cues
 
 Use these as plausibility clues or explicit provisional assumptions, not measured
 absolute anchors. Typical sizes and regulatory minima do not establish the actual
@@ -19,9 +14,9 @@ verify applicable standards separately if compliance is part of the task.
 |---|---|---|
 | Person, standing | 1.60–1.85 | |
 | Door leaf height | 2.00–2.10 | head at 2.05–2.15 |
-| Guard / balustrade / parapet | **≥1.05** | Legacy reference: **1.10** also common; verify actual height, never assume a legal minimum equals the built height |
+| Guard / balustrade / parapet | around 1.05–1.10 | Verify the actual condition and measured height. |
 | Handrail | 0.85–0.95 | |
-| Window sill, habitable | 0.85–1.00 | low sill 0.45–0.60 needs a guard |
+| Window sill, habitable | 0.85–1.00 | check evidence for low sills and protective elements |
 | Stair riser / going | 0.15–0.18 / 0.26–0.30 | |
 | Floor-to-ceiling, residential | 2.40 | legacy plausibility reference; verify actual condition |
 | Floor-to-ceiling, office | 2.60–2.90 | |
@@ -30,13 +25,11 @@ verify applicable standards separately if compliance is part of the task.
 | Traffic lane | 3.0–3.75 | |
 | Street tree, newly planted | 5–8 | mature 10–18 |
 | Street lamp | 8–12 | |
-| Chinese standard brick | 240 × 115 × 53 | **course = 63** with joint |
+| Chinese standard brick | 240 × 115 × 53 mm | nominal course about 63 mm with joint; check the product and actual joint |
 | Brick pier, loadbearing | 0.37–0.80 | |
 | Concrete slab edge / floor band | 0.30–0.60 | |
 
-**Brick coursing caution.** At 63 mm a course is often below the resolution of a
-web-sized photograph. If the apparent course pitch implies an implausible floor
-height, you are measuring a banding pattern of several courses, not one course.
+**Brick coursing caution.** Individual joints can be unresolved in low-resolution imagery. Check whether the visible pitch spans multiple courses before using it as a scale cue.
 
 ## 2. By building type
 
@@ -109,69 +102,32 @@ height, you are measuring a banding pattern of several courses, not one course.
 | Floor-to-floor | 3.0–3.6 |
 | Double-loaded bay depth | 16.1–17.0 |
 
-## 3. Plan-logic rules — these are what rule things out
+## 3. Plan and section relationships
 
 ### P1. Daylight depth
-A habitable room lit from one side reaches roughly **2.0–2.5 × floor-to-ceiling
-height** from the window: about 6.0–7.5 m for ordinary storeys.
 
-Consequence: a habitable plan deeper than about `2 × room depth + corridor`
-cannot be solid. Above roughly 20 m of plan depth, a habitable building requires
-a **court, atrium, or light well** — or its programme is not habitable (parking,
-storage, retail big-box, industrial).
+For a single-sided daylit space, compare room depth with the height and arrangement of its openings. In a deep plan, locate occupied rooms, service space, cores, courtyards, light wells or other relevant conditions using the sources. A depth alone cannot establish a courtyard or determine the programme.
 
-Apply this before accepting any depth assumption. It is arithmetic.
+### P2. Corridor arrangement
 
-### P2. Corridor implication
-Cellular rooms along a facade imply a corridor. A corridor implies either rooms
-on the other side of it (double-loaded) or a court/exterior on the other side
-(single-loaded). Both readings give a bounded wing depth — use §2.
-
-There is no third option in which the space behind the rooms is simply solid.
+For repeated rooms, trace entrances and the access route in plan. Single- and double-loaded corridors imply different cross sections and overall wing depths. Check for galleries, direct access, mixed uses or variations along the wing before adopting a repeated layout.
 
 ### P3. Vertical circulation
-Occupied levels must have a physically plausible connection. Determine the
-applicable stairs, ramps, lifts and core arrangement from levels, use and source
-evidence. Do not impose a tower's core on a single-level building, or infer that
-every building needs a lift. A typological expectation guides the reading; it
-does not establish code compliance or replace evidence about this building.
 
-This is a check on the **reading** and a requirement on the **model**. Where a
-core or circulation route is required, verify that it fits the plan and connects
-the levels, then build it under SKILL.md's common architectural baseline
-(completeness guidance: `strict-review.md` R7). If it is hidden, record the layout
-as INFERRED and state the typological basis. If a particular component is not
-applicable, record the architectural reason; invisibility alone cannot
-be used to omit a required connection.
+Trace the route between occupied levels. Check whether stairs, ramps, lifts or other connectors fit the plan and serve the relevant levels. For whole-building scope, model the required connection and identify the evidence or inference for its layout. For an included system, see [architectural construction logic](architectural-construction-logic.md). In a partial model, respect its agreed boundaries.
 
 ### P4. Span plausibility
-An opening in masonry wider than about 4–6 m needs visible transfer — a lintel,
-a beam, an arch, or a frame. A long unsupported recess at ground level is not a
-structural system; it is a misreading.
 
-Reinforced-concrete flat slab spans 6–9 m; with beams, 8–12 m. A read grid far
-outside that needs an explanation.
+Trace load paths across openings and changes in support. A long span suggests checking for beams, arches, frames, transfer structure or a concealed system. Its feasibility depends on material, structural depth, loading and connections. Keep concealed construction inferred where evidence cannot resolve it.
 
-### P5. Symmetry default
-Repetitive building types are usually set out symmetrically about the facade.
-A reading that produces an unexplained asymmetry in end conditions is more likely
-a wrong element decomposition than a real asymmetry — re-examine what the
-outermost elements actually are.
+### P5. Repetition and asymmetry
 
-### P6. Ground-floor difference
-Public ground floors are usually taller than the floors above (see §2) and
-usually have a different structural rhythm — often piers at every bay, or every
-second bay. Do not assume the upper rhythm continues to the ground; look.
+Where a repeated setting-out pattern is supported, compare its ends and note exceptions. An unexplained offset warrants checking the identity of the outermost elements and the viewpoint. Preserve asymmetry supported by drawings or photographs.
 
-## 4. How to use this file
+### P6. Ground-floor differences
 
-1. Name the type from the reading.
-2. Write out the ranges that apply.
-3. Write out **what they rule out** — the contradiction, in numbers.
-4. If the reading survives, the type supports it. If not, either the reading is
-   wrong or the type is wrong. Say which you think it is, and why.
+Compare ground-floor height, use, structural rhythm and access with the floors above. Establish whether the upper pattern continues from a drawing, section or corresponding view.
 
-Step 3 is the whole point. A type recorded as a label constrains nothing; in
-production a building was correctly identified as a hotel and still modelled with
-a plan depth that the type forbids, because the label was never turned into
-arithmetic.
+## 4. Using a type hypothesis
+
+Identify the relevant type or combination of uses, select the dimensional or spatial relationship at issue, and test competing interpretations against the building's own evidence. State the consequence of remaining uncertainty when it affects modeling. A typical value describes a hypothesis until the source supports it.

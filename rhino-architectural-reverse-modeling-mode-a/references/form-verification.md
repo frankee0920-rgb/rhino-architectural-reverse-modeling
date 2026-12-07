@@ -56,8 +56,7 @@ from the actual geometry.
 ## Separate projection, evidence and geometry
 
 Camera comparability allows comparison; it is not a geometric acceptance
-criterion. The legacy registration tool's ±5% scale-drift threshold diagnoses
-framing/processing, not acceptable shape error. Hold a comparable camera fixed while
+criterion. The registration helper's configurable pixel tolerance measures capture-scale drift. Evaluate geometric accuracy separately. Hold a comparable camera fixed while
 assessing a geometry change. If projection is suspect, test it separately using
 perspective cues, level relationships and other available evidence. Record what
 changed and repeat the comparison. A camera fitted only to the exterior outline
@@ -93,6 +92,4 @@ issue without evidence.
 
 Verify representative components before multiplication. Recheck form when
 added panels, frames or other changes can affect it, including the finished
-envelope before delivery. Independently inspect assembly, editability,
-materials, scene and the saved model/primary and supplementary renders. A good silhouette is necessary where observable;
-it is never sufficient for delivery.
+envelope before delivery. Independently inspect assembly, editability, materials, scene, the saved model and the final render for each agreed viewpoint. A silhouette accounts for only the visible outer boundary.
